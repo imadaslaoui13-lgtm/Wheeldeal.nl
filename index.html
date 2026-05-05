@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WheelDeal.nl — Bied, Win, Rij!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Josefin+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=14">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="#" class="logo" onclick="showPage('home')">Wheel<span>Deal</span>.nl</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#" onclick="showPage('aanbod')">Aanbod</a>
+      <a href="#" onclick="showPage('merken')">Merken</a>
+      <a href="#" onclick="showPage('kenteken-check')">Kenteken check</a>
+      <a href="#" onclick="showPage('hoe-werkt-het')">Hoe werkt het?</a>
+      <a href="#" onclick="showPage('escrow')">Veilig betalen</a>
+      <span class="nav-sep"></span>
+      <a href="#" class="btn-outline" id="navLoginBtn" onclick="showPage('inloggen')">Inloggen</a>
+      <a href="#" class="btn-outline nav-account" id="navAccountBtn" style="display:none" onclick="showPage('account')">
+        <span class="nav-avatar" id="navAvatar">JV</span>
+        <span id="navName">Mijn account</span>
+      </a>
+      <a href="#" class="btn-orange" id="navPlaatsenBtn" style="display:none" onclick="showPage('plaatsen')">Auto plaatsen</a>
+      <a href="#" class="btn-outline" id="navAdminBtn" style="display:none;border-color:#dc2626;color:#dc2626" onclick="showPage('admin')">Admin</a>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#" onclick="showPage('aanbod');toggleMenu()">Aanbod</a>
+    <a href="#" onclick="showPage('merken');toggleMenu()">Merken</a>
+    <a href="#" onclick="showPage('kenteken-check');toggleMenu()">Kenteken check</a>
+    <a href="#" onclick="showPage('hoe-werkt-het');toggleMenu()">Hoe werkt het?</a>
+    <a href="#" onclick="showPage('escrow');toggleMenu()">Veilig betalen</a>
+    <a href="#" id="mobileLoginBtn" onclick="showPage('inloggen');toggleMenu()">Inloggen</a>
+    <a href="#" id="mobileAccountBtn" style="display:none" onclick="showPage('account');toggleMenu()">Mijn account</a>
+    <a href="#" id="mobileLogoutBtn" style="display:none;color:#dc2626" onclick="doLogout();toggleMenu()">Uitloggen</a>
+    <a href="#" id="mobilePlaatsenBtn" style="display:none" onclick="showPage('plaatsen');toggleMenu()">Auto plaatsen</a>
+    <a href="#" id="mobileAdminBtn" style="display:none;color:#dc2626" onclick="showPage('admin');toggleMenu()">Admin Dashboard</a>
+  </div>
+</nav>
+
+<!-- ====== HOME ====== -->
+<main id="page-home" class="page active">
+
+  <section class="hero">
+    <div class="container">
+      <p class="hero-tag">Bied, Win, Rij!</p>
+      <h1>Jouw volgende auto<br><span>begint hier</span></h1>
+      <p class="hero-sub">Bied op unieke occasions & klassiekers — transparant, snel en zonder tussenkomst van een dealer.</p>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Zoek merk, model of type…" onkeydown="if(event.key==='Enter')doSearch()">
+        <button class="btn-search" onclick="doSearch()">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Zoeken
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div><strong>2.140+</strong><span>actieve veilingen</span></div>
+        <div><strong>€ 8,9M</strong><span>aan auto's geveild</span></div>
+        <div><strong>14.600+</strong><span>geregistreerde bieders</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Zoek op type</h2>
+      <div class="categories">
+        <button class="cat-card" onclick="filterAndShow('Sedan')">
+          <div class="cat-icon">
+            <svg width="34" height="34" fill="none" stroke="#2563EB" stroke-width="1.5" viewBox="0 0 24 24"><rect x="1" y="10" width="22" height="8" rx="2"/><path d="M5 10V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/><circle cx="6.5" cy="18" r="1.5"/><circle cx="17.5" cy="18" r="1.5"/></svg>
+          </div>
+          <span>Sedan</span>
+          <small>489 auto's</small>
+        </button>
+        <button class="cat-card" onclick="filterAndShow('SUV')">
+          <div class="cat-icon">
+            <svg width="34" height="34" fill="none" stroke="#2563EB" stroke-width="1.5" viewBox="0 0 24 24"><rect x="1" y="9" width="22" height="9" rx="2"/><path d="M4 9V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2"/><circle cx="6.5" cy="18" r="1.5"/><circle cx="17.5" cy="18" r="1.5"/></svg>
+          </div>
+          <span>SUV / 4x4</span>
+          <small>612 auto's</small>
+        </button>
+        <button class="cat-card" onclick="filterAndShow('Cabrio')">
+          <div class="cat-icon">
+            <svg width="34" height="34" fill="none" stroke="#2563EB" stroke-width="1.5" viewBox="0 0 24 24"><path d="M5 10h14M3 14h18"/><path d="M5 10c0-2.5 2-4 4-4h6c2 0 4 1.5 4 4"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+          </div>
+          <span>Cabrio</span>
+          <small>143 auto's</small>
+        </button>
+        <button class="cat-card" onclick="filterAndShow('Elektrisch')">
+          <div class="cat-icon">
+            <svg width="34" height="34" fill="none" stroke="#2563EB" stroke-width="1.5" viewBox="0 0 24 24"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <span>Elektrisch</span>
+          <small>278 auto's</small>
+        </button>
+        <button class="cat-card" onclick="filterAndShow('Klassiek')">
+          <div class="cat-icon">
+            <svg width="34" height="34" fill="none" stroke="#2563EB" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <span>Klassiek</span>
+          <small>95 auto's</small>
+        </button>
+        <button class="cat-card" onclick="filterAndShow('Stationwagon')">
+          <div class="cat-icon">
+            <svg width="34" height="34" fill="none" stroke="#2563EB" stroke-width="1.5" viewBox="0 0 24 24"><rect x="1" y="10" width="22" height="8" rx="2"/><path d="M3 10V8c0-1 .7-2 2-2h14c1.3 0 2 1 2 2v2"/><circle cx="6" cy="18" r="1.5"/><circle cx="18" cy="18" r="1.5"/></svg>
+          </div>
+          <span>Stationwagon</span>
+          <small>324 auto's</small>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-light">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Actieve veilingen</h2>
+        <a href="#" class="link-all" onclick="showPage('aanbod')">Bekijk alle auto's →</a>
+      </div>
+      <div class="listings-grid" id="homeListing"></div>
+    </div>
+  </section>
+
+  <section class="section" id="recentlyViewedSection" style="display:none">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Recent bekeken</h2>
+        <button class="link-all" style="background:none;border:none;cursor:pointer" onclick="localStorage.removeItem('av_recent');renderHome()">Wis geschiedenis</button>
+      </div>
+      <div class="listings-grid" id="recentlyViewedGrid"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title center">Hoe werkt het?</h2>
+      <p class="section-sub center">In 3 stappen jouw auto veilen of een bod uitbrengen</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Registreer gratis</h3>
+          <p>Maak in 2 minuten een account aan met naam, e-mail en telefoonnummer. Verificatie via DigiD.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Plaats of bied</h3>
+          <p>Upload foto's, vul de kentekengegevens in, stel een startbod in en kies de veilingduur. Of browse en bied!</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Auto overdragen</h3>
+          <p>Bij afloop sluit je een koopovereenkomst met de hoogste bieder. Betaling gaat rechtstreeks — WheelDeal factureert alleen de commissie.</p>
+        </div>
+      </div>
+      <div class="center" style="margin-top:2.5rem">
+        <button class="btn-primary large" onclick="showPage('plaatsen')">Auto plaatsen — gratis</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section trust-section">
+    <div class="container">
+      <div class="trust-grid">
+        <div class="trust-item">
+          <svg width="28" height="28" fill="none" stroke="#93c5fd" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <div>
+            <strong>Geverifieerde verkopers</strong>
+            <p>Elke verkoper wordt geverifieerd via DigiD en RDW-kentekencheck.</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <svg width="28" height="28" fill="none" stroke="#93c5fd" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <div>
+            <strong>Veilige betaling</strong>
+            <p>Betaling gaat rechtstreeks van koper naar verkoper. WheelDeal.nl factureert alleen de commissie aan de verkoper.</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <svg width="28" height="28" fill="none" stroke="#93c5fd" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <div>
+            <strong>Persoonlijke support</strong>
+            <p>Ons team is bereikbaar via chat, mail of telefoon. Ma–vr 9–17u.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTIE HOMEPAGE -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title center">Veelgestelde vragen</h2>
+      <p class="section-sub center">Alles wat je wilt weten over WheelDeal.nl</p>
+      <div class="faq-home" style="margin-top:2rem">
+        <div class="faq-home-item" onclick="this.classList.toggle('open')">
+          <div class="faq-home-q">Wat kost het om een auto te plaatsen?<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="faq-home-a">Plaatsen is <strong>volledig gratis</strong>. We rekenen alleen 1,5% commissie bij succesvolle verkoop (min. €50 — max. €2.500). Bieders betalen nooit commissie.</div>
+        </div>
+        <div class="faq-home-item" onclick="this.classList.toggle('open')">
+          <div class="faq-home-q">Hoe snel staat mijn auto online?<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="faq-home-a">Na het invullen staat je auto binnen <strong>15 minuten live</strong>. Verificatie verloopt automatisch via RDW-kentekenkoppeling.</div>
+        </div>
+        <div class="faq-home-item" onclick="this.classList.toggle('open')">
+          <div class="faq-home-q">Is bieden bindend?<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="faq-home-a">Ja. Een bod is bindend zodra de veiling afloopt én de reserveprijs bereikt is. Je gaat dan een koopovereenkomst aan met de verkoper.</div>
+        </div>
+        <div class="faq-home-item" onclick="this.classList.toggle('open')">
+          <div class="faq-home-q">Hoe werkt de betaling?<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="faq-home-a">De koper betaalt <strong>rechtstreeks aan de verkoper</strong>. WheelDeal.nl brengt alleen de commissie (1,5%) in rekening bij de verkoper. Bij geschillen bemiddelt WheelDeal.nl. Bij annulering na bereiken van de reserveprijs gelden annuleringskosten.</div>
+        </div>
+        <div class="faq-home-item" onclick="this.classList.toggle('open')">
+          <div class="faq-home-q">Kan ik een reserveprijs instellen?<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="faq-home-a">Ja. Stel een geheime reserveprijs in. De auto wordt alleen verkocht als het hoogste bod de reserveprijs haalt. Bieders zien de reserveprijs niet.</div>
+        </div>
+        <div class="faq-home-item" onclick="this.classList.toggle('open')">
+          <div class="faq-home-q">Wat als er geen bod uitgebracht wordt?<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="faq-home-a">Geen probleem — <strong>geen kosten</strong>. Je kunt de advertentie aanpassen en opnieuw veilen wanneer je wilt.</div>
+        </div>
+      </div>
+      <div class="center" style="margin-top:1.75rem">
+        <a href="#" onclick="showPage('hoe-werkt-het')" style="color:var(--blue);font-weight:700;font-size:.92rem">Meer vragen? Bekijk alle FAQ →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="logo">Wheel<span>Deal</span>.nl</div>
+        <p style="margin-top:.75rem;color:#94a3b8;font-size:.85rem">Bied, Win, Rij!<br>De automarktplaats van Nederland.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <strong>Platform</strong>
+          <a href="#" onclick="showPage('hoe-werkt-het');return false">Hoe werkt het?</a>
+          <a href="#" onclick="showInfoModal('kosten');return false">Kosten &amp; tarieven</a>
+          <a href="#" onclick="showInfoModal('veiligheid');return false">Veiligheid</a>
+        </div>
+        <div>
+          <strong>Bedrijf</strong>
+          <a href="#" onclick="showInfoModal('over');return false">Over ons</a>
+          <a href="#" onclick="showInfoModal('contact');return false">Contact</a>
+          <a href="#" onclick="showInfoModal('pers');return false">Pers</a>
+        </div>
+        <div>
+          <strong>Juridisch</strong>
+          <a href="#" onclick="showInfoModal('privacy');return false">Privacybeleid</a>
+          <a href="#" onclick="showPage('voorwaarden');return false">Gebruiksvoorwaarden</a>
+          <a href="#" onclick="showInfoModal('cookies');return false">Cookies</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 WheelDeal.nl — KvK 87654321 — Alle rechten voorbehouden</p>
+    </div>
+  </footer>
+</main>
+
+<!-- ====== AANBOD ====== -->
+<main id="page-aanbod" class="page">
+  <section class="page-header">
+    <div class="container">
+      <h1>Alle auto's</h1>
+      <p>Doorzoek het actuele aanbod en breng een bod uit</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container aanbod-layout">
+      <aside class="filters">
+        <h3>Filters</h3>
+        <label class="filter-label">Type
+          <select id="filterCat" onchange="renderAanbod()">
+            <option value="">Alle typen</option>
+            <option>Sedan</option><option>SUV</option><option>Cabrio</option>
+            <option>Elektrisch</option><option>Klassiek</option><option>Stationwagon</option>
+          </select>
+        </label>
+        <label class="filter-label">Merk
+          <select id="filterMerk" onchange="renderAanbod()">
+            <option value="">Alle merken</option>
+          </select>
+        </label>
+        <label class="filter-label">Min bod
+          <input type="range" id="filterPrice" min="0" max="100000" step="1000" value="100000" oninput="document.getElementById('priceVal').textContent='€ '+Number(this.value).toLocaleString('nl-NL');renderAanbod()">
+          <span id="priceVal">€ 100.000</span>
+        </label>
+        <label class="filter-label">Max. km-stand
+          <input type="number" id="filterKm" placeholder="bijv. 100000" onchange="renderAanbod()">
+        </label>
+        <label class="filter-label">Bouwjaar vanaf
+          <input type="number" id="filterJaar" placeholder="bijv. 2015" min="1950" max="2025" onchange="renderAanbod()">
+        </label>
+        <label class="filter-label">Max. maandlast
+          <input type="range" id="filterMaand" min="100" max="2000" step="50" value="2000" oninput="document.getElementById('maandVal').textContent='€ '+Number(this.value).toLocaleString('nl-NL')+'/mnd';renderAanbod()">
+          <span id="maandVal">€ 2.000/mnd</span>
+        </label>
+        <label class="filter-label">Max. CO₂ uitstoot
+          <select id="filterCo2" onchange="renderAanbod()">
+            <option value="">Alle</option>
+            <option value="0">Emissievrij (0 g/km)</option>
+            <option value="100">Zuinig (&lt;100 g/km)</option>
+            <option value="150">Gemiddeld (&lt;150 g/km)</option>
+            <option value="200">Hoog (&lt;200 g/km)</option>
+          </select>
+        </label>
+        <label class="filter-label">Emissienorm
+          <select id="filterEmissie" onchange="renderAanbod()">
+            <option value="">Alle</option>
+            <option value="Euro 6">Euro 6 en hoger</option>
+            <option value="Euro 5">Euro 5 en hoger</option>
+            <option value="Emissievrij">Emissievrij</option>
+          </select>
+        </label>
+        <label class="filter-label">Stad / regio
+          <input type="text" id="filterStad" placeholder="bijv. Amsterdam" oninput="renderAanbod()">
+        </label>
+        <button class="btn-outline full" onclick="resetFilters()">Filters wissen</button>
+        <button class="btn-primary full" style="margin-top:.5rem;font-size:.82rem" onclick="saveSearch()">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          Zoekopdracht opslaan
+        </button>
+        <div style="margin-top:1rem">
+          <div style="font-size:.75rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.5rem">Opgeslagen zoekopdrachten</div>
+          <div id="savedSearchList"></div>
+        </div>
+      </aside>
+      <div class="results">
+        <div id="searchAlert" style="display:none;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;padding:.75rem 1rem;margin-bottom:1rem;align-items:center;gap:.75rem;font-size:.88rem">
+          <svg width="16" height="16" fill="none" stroke="#2563EB" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span id="searchAlertLabel" style="flex:1;color:#1e40af;font-weight:600"></span>
+          <button onclick="document.getElementById('searchAlert').style.display='none'" style="background:none;border:none;color:#64748b;cursor:pointer;font-size:1rem">✕</button>
+        </div>
+        <div class="results-bar">
+          <span id="resultCount"></span>
+          <select onchange="sortListings(this.value)">
+            <option value="nieuw">Nieuwste eerst</option>
+            <option value="prijs-laag">Prijs laag–hoog</option>
+            <option value="prijs-hoog">Prijs hoog–laag</option>
+            <option value="einddatum">Einddatum soonest</option>
+          </select>
+        </div>
+        <div class="listings-grid" id="aanbodGrid"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ====== DETAIL ====== -->
+<main id="page-detail" class="page">
+  <div class="container" style="padding-top:2rem">
+    <button class="btn-back" onclick="showPage('aanbod')">← Terug naar aanbod</button>
+  </div>
+  <div id="detailContent" class="container detail-container"></div>
+</main>
+
+<!-- ====== AUTO PLAATSEN ====== -->
+<main id="page-plaatsen" class="page">
+  <section class="page-header">
+    <div class="container">
+      <h1>Auto plaatsen</h1>
+      <p>Vul de gegevens in, upload foto's en start jouw veiling</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container form-container">
+      <div class="trust-banner">
+        <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <div>
+          <strong>Geen bod? Geen kosten.</strong>
+          <p>Plaatsen is altijd gratis. Je betaalt alleen 1,5% commissie bij een succesvolle verkoop — nooit daarvoor.</p>
+        </div>
+      </div>
+
+      <form id="plaatsenForm" onsubmit="submitListing(event)" novalidate>
+
+        <div class="form-section">
+          <h3>1. Voertuiggegevens</h3>
+          <div class="form-row">
+            <label class="field">Kenteken *
+              <input type="text" id="fKenteken" placeholder="bijv. AB-123-C" required oninput="rdwLookup(this.value)">
+              <span class="helper" id="rdwResult">Vul kenteken in voor automatisch ophalen van gegevens</span>
+              <span class="field-error" id="err-fKenteken"></span>
+            </label>
+            <label class="field">Type voertuig *
+              <select id="fType" required>
+                <option value="">Kies type…</option>
+                <option>Sedan</option><option>SUV</option><option>Cabrio</option>
+                <option>Elektrisch</option><option>Klassiek</option><option>Stationwagon</option>
+                <option>Hatchback</option><option>MPV</option><option>Coupé</option>
+              </select>
+              <span class="field-error" id="err-fType"></span>
+            </label>
+          </div>
+          <div class="form-row">
+            <label class="field">Merk *
+              <select id="fMerk" required onchange="populateModels(this.value)">
+                <option value="">Kies merk…</option>
+              </select>
+              <span class="field-error" id="err-fMerk"></span>
+            </label>
+            <label class="field">Model *
+              <select id="fModel" required>
+                <option value="">Kies eerst een merk…</option>
+              </select>
+              <span class="field-error" id="err-fModel"></span>
+            </label>
+          </div>
+          <div class="form-row">
+            <label class="field">Bouwjaar *
+              <input type="number" id="fJaar" placeholder="bijv. 2018" min="1950" max="2025" required>
+              <span class="field-error" id="err-fJaar"></span>
+            </label>
+            <label class="field">Kilometerstand *
+              <input type="number" id="fKm" placeholder="bijv. 78500" min="0" required oninput="if(typeof updatePrijsschatting==='function')updatePrijsschatting()">
+              <span class="field-error" id="err-fKm"></span>
+            </label>
+          </div>
+          <div class="form-row">
+            <label class="field">Brandstof *
+              <select id="fBrandstof" required>
+                <option value="">Kies…</option>
+                <option>Benzine</option><option>Diesel</option><option>Elektrisch</option>
+                <option>Hybride</option><option>LPG</option><option>Waterstof</option>
+              </select>
+              <span class="field-error" id="err-fBrandstof"></span>
+            </label>
+            <label class="field">Transmissie *
+              <select id="fTransmissie" required>
+                <option value="">Kies…</option>
+                <option>Handgeschakeld</option><option>Automaat</option><option>Semi-automaat</option>
+              </select>
+              <span class="field-error" id="err-fTransmissie"></span>
+            </label>
+          </div>
+          <div class="form-row">
+            <label class="field">Kleur
+              <input type="text" id="fKleur" placeholder="bijv. Zilver metallic">
+            </label>
+            <label class="field">APK geldig tot
+              <input type="date" id="fApk">
+            </label>
+          </div>
+          <label class="field">Beschrijving *
+            <textarea id="fDesc" rows="5" placeholder="Beschrijf de staat van de auto, bijzonderheden, geschiedenis, extras…" required></textarea>
+            <span class="field-error" id="err-fDesc"></span>
+          </label>
+        </div>
+
+        <div class="form-section">
+          <h3>2. Foto's uploaden</h3>
+          <p class="form-hint">Minimaal 3 foto's, maximaal 20. Goede foto's = meer biedingen. Maak foto's van: exterieur rondom, interieur, dashboard, motor en eventuele schade.</p>
+          <div class="upload-area" id="uploadArea" onclick="document.getElementById('fFotos').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="handleDrop(event)">
+            <svg width="44" height="44" fill="none" stroke="#2563EB" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <p>Sleep foto's hierheen of <strong>klik om te selecteren</strong></p>
+            <small>JPG, PNG, WebP — max. 10 MB per foto</small>
+          </div>
+          <input type="file" id="fFotos" multiple accept="image/*" style="display:none" onchange="handleFiles(this.files)">
+          <div class="photo-previews" id="photoPreviews"></div>
+          <span class="field-error" id="err-fFotos"></span>
+        </div>
+
+        <!-- PRIJSSCHATTING -->
+        <div id="prijsschattingCard" class="price-advice-card" style="display:none">
+          <div class="price-advice-icon"><svg width="24" height="24" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <div class="price-advice-body">
+            <small>Prijsschatting</small>
+            <div class="price-advice-range" id="prijsschattingRange">-</div>
+            <div class="price-advice-note" id="prijsschattingNote">Op basis van vergelijkbare auto's op de markt</div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>3. Veilinginstelling</h3>
+          <div class="form-row">
+            <label class="field">Startbod (€) *
+              <div class="startbod-slider-wrap">
+                <div class="startbod-display" id="startbodDisplay">€ 5.000</div>
+                <input type="range" id="fStartbodSlider" min="500" max="75000" step="500" value="5000" oninput="syncStartbod(this.value)">
+                <div class="startbod-range-labels"><span>€ 500</span><span>€ 75.000</span></div>
+              </div>
+              <input type="number" id="fStartbod" value="5000" min="1" required oninput="syncStartbodSlider(this.value)" placeholder="Of typ bedrag">
+              <span class="field-error" id="err-fStartbod"></span>
+            </label>
+            <label class="field">Minimale biedstap (€)
+              <input type="number" id="fStap" placeholder="bijv. 100" min="50" value="100">
+            </label>
+          </div>
+          <div class="form-row">
+            <label class="field">Veilingduur *
+              <select id="fDuur" required>
+                <option value="">Kies looptijd…</option>
+                <option value="3">3 dagen</option>
+                <option value="5">5 dagen</option>
+                <option value="7">7 dagen</option>
+                <option value="14">14 dagen</option>
+              </select>
+              <span class="field-error" id="err-fDuur"></span>
+            </label>
+            <label class="field">Reserveprijs (€) <small>(optioneel)</small>
+              <input type="number" id="fReserve" placeholder="Minimaal te accepteren bod">
+              <span class="helper">Verkoopt alleen als dit bedrag bereikt wordt.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>4. Jouw gegevens</h3>
+          <div class="form-row">
+            <label class="field">Voornaam *
+              <input type="text" id="fVoornaam" required placeholder="Jan">
+              <span class="field-error" id="err-fVoornaam"></span>
+            </label>
+            <label class="field">Achternaam *
+              <input type="text" id="fAchternaam" required placeholder="de Vries">
+              <span class="field-error" id="err-fAchternaam"></span>
+            </label>
+          </div>
+          <div class="form-row">
+            <label class="field">E-mailadres *
+              <input type="email" id="fEmail" required placeholder="jan@voorbeeld.nl">
+              <span class="field-error" id="err-fEmail"></span>
+            </label>
+            <label class="field">Telefoonnummer *
+              <input type="tel" id="fTel" required placeholder="06-12345678">
+              <span class="field-error" id="err-fTel"></span>
+            </label>
+          </div>
+          <label class="checkbox-field">
+            <input type="checkbox" id="fAkkoord" required>
+            <span>Ik ga akkoord met de <a href="#" style="color:#2563EB">gebruiksvoorwaarden</a> en het <a href="#" style="color:#2563EB">privacybeleid</a> *</span>
+          </label>
+          <span class="field-error" id="err-fAkkoord"></span>
+        </div>
+
+        <div class="form-submit">
+          <button type="submit" class="btn-primary large" id="submitBtn">
+            <span id="submitText">Veiling starten</span>
+            <span id="submitSpinner" style="display:none">
+              <svg class="spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+              Bezig…
+            </span>
+          </button>
+          <p class="form-hint center">Plaatsen is gratis. We rekenen 1,5% commissie bij succesvolle verkoop.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ====== SUCCESS ====== -->
+<main id="page-success" class="page">
+  <div class="success-page">
+    <div class="success-icon">
+      <svg width="56" height="56" fill="none" stroke="#16a34a" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    </div>
+    <h2>Veiling succesvol geplaatst!</h2>
+    <p>Je auto staat nu live. Bieders kunnen direct een bod uitbrengen.<br>Je ontvangt een bevestiging per e-mail.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem">
+      <button class="btn-primary" onclick="showPage('aanbod')">Bekijk het aanbod</button>
+      <button class="btn-outline" onclick="showPage('plaatsen')">Nog een auto plaatsen</button>
+    </div>
+  </div>
+</main>
+
+<!-- ====== KENTEKEN CHECK ====== -->
+<main id="page-kenteken-check" class="page">
+  <section class="page-header" style="background:linear-gradient(135deg,#0f172a,#1e3a8a)">
+    <div class="container" style="text-align:center">
+      <h1>Gratis kenteken check</h1>
+      <p>Controleer direct via RDW: voertuiggegevens, APK-status, gebreken, terugroepacties en meer</p>
+      <div class="kenteken-search" style="margin-top:2rem">
+        <div class="kenteken-plate">
+          <div class="plate-nl">NL</div>
+          <input type="text" id="kentekenInput" placeholder="AB-123-C" maxlength="10" autocomplete="off" oninput="formatKenteken(this)" onkeydown="if(event.key==='Enter')doKentekenCheck()">
+        </div>
+        <button class="btn-search" onclick="doKentekenCheck()" id="kentekenBtn">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Opzoeken
+        </button>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container" id="kentekenResult" style="max-width:960px">
+      <div class="kenteken-empty">
+        <svg width="48" height="48" fill="none" stroke="#94a3b8" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <p>Voer een kenteken in om de voertuiggegevens op te halen via RDW</p>
+        <small>Gegevens worden live opgehaald uit de openbare RDW-database</small>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ====== HOE WERKT HET ====== -->
+<main id="page-hoe-werkt-het" class="page">
+  <section class="page-header">
+    <div class="container">
+      <h1>Hoe werkt WheelDeal.nl?</h1>
+      <p>Alles wat je moet weten over veilingen, bieden en overdracht</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container" style="max-width:780px">
+      <div class="faq">
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">Wat kost het om een auto te plaatsen? <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="faq-a">Plaatsen is volledig gratis. We rekenen alleen 1,5% commissie over de uiteindelijke verkoopprijs bij een succesvolle veiling. Geen abonnementskosten, geen verborgen kosten.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">Hoe wordt mijn identiteit geverifieerd? <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="faq-a">Verkopers doorlopen een eenmalige verificatie via DigiD of paspoortupload. Het kenteken wordt automatisch gecontroleerd via de RDW-database om te bevestigen dat jij de geregistreerde eigenaar bent.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">Hoe verloopt de betaling? <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="faq-a">De koper maakt het bedrag <strong>rechtstreeks over naar de verkoper</strong>. WheelDeal.nl factureert alleen de commissie (1,5%) apart aan de verkoper. Bij annulering nadat de reserveprijs is bereikt gelden annuleringskosten van 10% van het eindbod.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">Kan ik een reserveprijs instellen? <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="faq-a">Ja. Je kunt een geheime reserveprijs instellen. De auto wordt dan alleen verkocht als het hoogste bod de reserveprijs bereikt of overstijgt. De reserveprijs is niet zichtbaar voor bieders.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">Is bieden bindend? <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="faq-a">Ja. Door een bod uit te brengen, ga je een bindende koopovereenkomst aan mits de reserveprijs bereikt wordt en de veiling afloopt. Bied dus alleen als je serieus bent.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">Wat als er geen bod uitgebracht wordt? <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="faq-a">De veiling loopt af zonder verplichtingen. Je kunt de advertentie gratis aanpassen (startbod, foto's, beschrijving) en opnieuw veilen.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ====== INLOGGEN ====== -->
+<main id="page-inloggen" class="page">
+  <div class="auth-container">
+    <div class="auth-card">
+      <a href="#" class="logo" onclick="showPage('home')" style="display:block;margin-bottom:1.5rem">Wheel<span>Deal</span>.nl</a>
+      <h2>Inloggen</h2>
+      <p style="color:#64748b;font-size:.9rem;margin-top:.25rem">Welkom terug bij WheelDeal.nl</p>
+      <div id="loginError" class="auth-error" style="display:none"></div>
+      <!-- Geen <form> tag → voorkomt browser "wachtwoord opslaan" popup -->
+      <div style="display:flex;flex-direction:column;gap:1rem;margin-top:1.5rem">
+        <label class="field">E-mailadres
+          <input type="text" id="loginEmail" placeholder="jan@voorbeeld.nl" autocomplete="off" spellcheck="false">
+          <span class="field-error" id="err-loginEmail"></span>
+        </label>
+        <label class="field">Wachtwoord
+          <div style="position:relative">
+            <input type="password" id="loginPw" placeholder="••••••••" autocomplete="off" style="width:100%;padding-right:2.75rem">
+            <button type="button" onclick="togglePwId('loginPw','eyeLogin')" style="position:absolute;right:.75rem;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#94a3b8" aria-label="Toon wachtwoord">
+              <svg id="eyeLogin" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <span class="field-error" id="err-loginPw"></span>
+        </label>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:-.25rem">
+          <label class="checkbox-field" style="font-size:.85rem;font-weight:400">
+            <input type="checkbox" id="loginRemember"> <span>Onthoud mij</span>
+          </label>
+          <a href="#" onclick="showPage('wachtwoord-vergeten')" style="font-size:.85rem;color:#2563EB">Wachtwoord vergeten?</a>
+        </div>
+        <button type="button" class="btn-primary large" id="loginBtn" onclick="doLogin()" style="margin-top:.25rem">
+          <span id="loginBtnText">Inloggen</span>
+          <span id="loginSpinner" style="display:none"><svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></span>
+        </button>
+      </div>
+      <div class="auth-divider"><span>of</span></div>
+      <button class="btn-social" onclick="showToast('Google login is nog niet beschikbaar')">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        Inloggen met Google
+      </button>
+      <p style="text-align:center;margin-top:1.5rem;font-size:.9rem;color:#64748b">
+        Nog geen account? <a href="#" style="color:#2563EB;font-weight:700" onclick="showPage('registreren')">Gratis registreren →</a>
+      </p>
+    </div>
+  </div>
+</main>
+
+<!-- ====== REGISTREREN (multi-step) ====== -->
+<main id="page-registreren" class="page">
+  <div class="auth-container">
+    <div class="auth-card" style="max-width:520px">
+      <a href="#" class="logo" onclick="showPage('home')" style="display:block;margin-bottom:1rem">Wheel<span>Deal</span>.nl</a>
+
+      <!-- Progress bar -->
+      <div class="reg-progress">
+        <div class="reg-step-bar" id="regBar" style="width:25%"></div>
+      </div>
+      <div class="reg-steps-label">
+        <span id="rstep1" class="rs active">1. Type</span>
+        <span id="rstep2" class="rs">2. Gegevens</span>
+        <span id="rstep3" class="rs">3. Beveiliging</span>
+        <span id="rstep4" class="rs">4. Verificatie</span>
+      </div>
+
+      <!-- STAP 1: Accounttype -->
+      <div id="reg-stap1">
+        <h2 style="margin-top:1.25rem">Account aanmaken</h2>
+        <p style="color:#64748b;font-size:.9rem;margin-top:.25rem">Kies het type account dat bij jou past</p>
+        <div class="account-type-grid" style="margin-top:1.5rem">
+          <button class="account-type-card" id="type-particulier" onclick="selectAccountType('Particulier')">
+            <svg width="32" height="32" fill="none" stroke="#2563EB" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <strong>Particulier</strong>
+            <small>Ik verkoop als privépersoon mijn eigen auto('s)</small>
+          </button>
+          <button class="account-type-card" id="type-zakelijk" onclick="selectAccountType('Zakelijk')">
+            <svg width="32" height="32" fill="none" stroke="#2563EB" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            <strong>Zakelijk</strong>
+            <small>Ik ben een dealer of bedrijf en wil meerdere auto's veilen</small>
+          </button>
+        </div>
+        <p style="text-align:center;margin-top:1.5rem;font-size:.9rem;color:#64748b">
+          Al een account? <a href="#" style="color:#2563EB;font-weight:700" onclick="showPage('inloggen')">Inloggen</a>
+        </p>
+      </div>
+
+      <!-- STAP 2: Persoonlijke gegevens -->
+      <div id="reg-stap2" style="display:none">
+        <h2 style="margin-top:1.25rem">Persoonlijke gegevens</h2>
+        <p style="color:#64748b;font-size:.9rem;margin-top:.25rem" id="stap2Sub">Vul jouw gegevens in</p>
+        <div id="regError2" class="auth-error" style="display:none"></div>
+        <div style="display:flex;flex-direction:column;gap:.9rem;margin-top:1.25rem">
+          <div class="form-row">
+            <label class="field">Voornaam *
+              <input type="text" id="rVoornaam" placeholder="Jan" autocomplete="given-name" required>
+              <span class="field-error" id="err-rVoornaam"></span>
+            </label>
+            <label class="field">Achternaam *
+              <input type="text" id="rAchternaam" placeholder="de Vries" autocomplete="family-name" required>
+              <span class="field-error" id="err-rAchternaam"></span>
+            </label>
+          </div>
+          <label class="field">E-mailadres *
+            <input type="email" id="rEmail" placeholder="jan@voorbeeld.nl" autocomplete="email" required>
+            <span class="field-error" id="err-rEmail"></span>
+          </label>
+          <label class="field">Telefoonnummer *
+            <input type="tel" id="rTel" placeholder="06-12345678" autocomplete="tel" required>
+            <span class="helper">We sturen een verificatiecode via SMS</span>
+            <span class="field-error" id="err-rTel"></span>
+          </label>
+          <label class="field">Geboortedatum *
+            <input type="date" id="rGebDatum" required>
+            <span class="helper">Je moet minimaal 18 jaar oud zijn</span>
+            <span class="field-error" id="err-rGebDatum"></span>
+          </label>
+
+          <!-- ID Upload -->
+          <div style="background:#eff6ff;border:1.5px solid #93c5fd;border-radius:var(--radius);padding:1rem 1.25rem;margin-top:.25rem">
+            <strong style="font-size:.88rem;display:flex;align-items:center;gap:.4rem;margin-bottom:.5rem">
+              <svg width="16" height="16" fill="none" stroke="#2563EB" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Identiteitsverificatie (verplicht)
+            </strong>
+            <p style="font-size:.82rem;color:#64748b;margin-bottom:.75rem">Upload een foto van je identiteitsbewijs (paspoort of rijbewijs) — voor- en achterkant.</p>
+            <div class="form-row">
+              <label class="field">Voorkant ID *
+                <input type="file" id="rIdVoor" accept="image/*" style="font-size:.85rem">
+                <span class="field-error" id="err-rIdVoor"></span>
+              </label>
+              <label class="field">Achterkant ID *
+                <input type="file" id="rIdAchter" accept="image/*" style="font-size:.85rem">
+                <span class="field-error" id="err-rIdAchter"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Zakelijk extra velden -->
+          <div id="zakelijkVelden" style="display:none;flex-direction:column;gap:.9rem">
+            <label class="field">Bedrijfsnaam *
+              <input type="text" id="rBedrijf" placeholder="Uw Autobedrijf B.V.">
+              <span class="field-error" id="err-rBedrijf"></span>
+            </label>
+            <div class="form-row">
+              <label class="field">KvK-nummer *
+                <input type="text" id="rKvk" placeholder="12345678">
+                <span class="field-error" id="err-rKvk"></span>
+              </label>
+              <label class="field">BTW-nummer
+                <input type="text" id="rBtw" placeholder="NL123456789B01">
+              </label>
+            </div>
+            <div style="background:#fff7ed;border:1.5px solid #fed7aa;border-radius:var(--radius);padding:1rem 1.25rem">
+              <strong style="font-size:.88rem;display:flex;align-items:center;gap:.4rem;margin-bottom:.5rem">
+                <svg width="16" height="16" fill="none" stroke="#ea580c" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+                Bedrijfsverificatie
+              </strong>
+              <p style="font-size:.82rem;color:#9a3412;margin-bottom:.75rem">Upload een bewijs dat je bedrijf een fysiek pand/locatie heeft (bijv. foto bedrijfspand, huurcontract, of uittreksel KvK met vestigingsadres).</p>
+              <label class="field">Bewijs bedrijfspand *
+                <input type="file" id="rPandBewijs" accept="image/*,.pdf" style="font-size:.85rem">
+                <span class="field-error" id="err-rPandBewijs"></span>
+              </label>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:.75rem;margin-top:.5rem">
+            <button type="button" class="btn-outline" onclick="regGotoStap(1)">← Terug</button>
+            <button type="button" class="btn-primary" style="flex:1" onclick="regStap2Next()">Volgende →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAP 3: Wachtwoord & adres -->
+      <div id="reg-stap3" style="display:none">
+        <h2 style="margin-top:1.25rem">Beveiliging & adres</h2>
+        <p style="color:#64748b;font-size:.9rem;margin-top:.25rem">Kies een sterk wachtwoord</p>
+        <div id="regError3" class="auth-error" style="display:none"></div>
+        <div style="display:flex;flex-direction:column;gap:.9rem;margin-top:1.25rem">
+          <label class="field">Wachtwoord *
+            <div style="position:relative">
+              <input type="password" id="rPw" placeholder="Minimaal 8 tekens" autocomplete="new-password" required style="width:100%;padding-right:2.75rem" oninput="checkPwStrength(this.value)">
+              <button type="button" onclick="togglePwId('rPw','eyeReg')" style="position:absolute;right:.75rem;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#94a3b8">
+                <svg id="eyeReg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div class="pw-strength-bar"><div id="pwBar"></div></div>
+            <span id="pwStrengthLabel" class="helper"></span>
+            <span class="field-error" id="err-rPw"></span>
+          </label>
+          <label class="field">Wachtwoord bevestigen *
+            <input type="password" id="rPw2" placeholder="Herhaal wachtwoord" autocomplete="new-password" required>
+            <span class="field-error" id="err-rPw2"></span>
+          </label>
+          <label class="field">Straat & huisnummer
+            <input type="text" id="rStraat" placeholder="Voorbeeldstraat 12" autocomplete="street-address">
+          </label>
+          <div class="form-row">
+            <label class="field">Postcode
+              <input type="text" id="rPostcode" placeholder="1234 AB" autocomplete="postal-code">
+            </label>
+            <label class="field">Woonplaats
+              <input type="text" id="rPlaats" placeholder="Amsterdam" autocomplete="address-level2">
+            </label>
+          </div>
+          <label class="checkbox-field" style="font-size:.88rem;font-weight:400;margin-top:.25rem">
+            <input type="checkbox" id="rNieuwsbrief"> <span>Ik ontvang graag de nieuwsbrief met nieuwe veilingen</span>
+          </label>
+          <label class="checkbox-field" style="font-size:.88rem;font-weight:400">
+            <input type="checkbox" id="rVoorwaarden" required>
+            <span>Ik ga akkoord met de <a href="#" style="color:#2563EB">gebruiksvoorwaarden</a> en het <a href="#" style="color:#2563EB">privacybeleid</a> *</span>
+          </label>
+          <span class="field-error" id="err-rVoorwaarden"></span>
+          <div style="display:flex;gap:.75rem;margin-top:.25rem">
+            <button type="button" class="btn-outline" onclick="regGotoStap(2)">← Terug</button>
+            <button type="button" class="btn-primary" style="flex:1" onclick="regStap3Next()">Account aanmaken →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAP 4: Verificatie -->
+      <div id="reg-stap4" style="display:none;text-align:center">
+        <div style="width:72px;height:72px;background:#eff6ff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:1.5rem auto 1rem">
+          <svg width="36" height="36" fill="none" stroke="#2563EB" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <h2>Controleer je e-mail</h2>
+        <p style="color:#64748b;font-size:.9rem;margin-top:.5rem">We hebben een verificatiecode gestuurd naar <strong id="verifyEmailDisplay"></strong></p>
+        <p style="color:#64748b;font-size:.85rem;margin-top:.25rem">Vul ook de SMS-code in die je op je telefoon ontvangt</p>
+        <div style="display:flex;gap:.5rem;justify-content:center;margin:1.5rem 0">
+          <input type="text" class="code-input" id="c1" maxlength="1" oninput="codeNext(this,'c2')" onkeydown="codePrev(event,this,null)">
+          <input type="text" class="code-input" id="c2" maxlength="1" oninput="codeNext(this,'c3')" onkeydown="codePrev(event,this,'c1')">
+          <input type="text" class="code-input" id="c3" maxlength="1" oninput="codeNext(this,'c4')" onkeydown="codePrev(event,this,'c2')">
+          <input type="text" class="code-input" id="c4" maxlength="1" oninput="codeNext(this,'c5')" onkeydown="codePrev(event,this,'c3')">
+          <input type="text" class="code-input" id="c5" maxlength="1" oninput="codeNext(this,'c6')" onkeydown="codePrev(event,this,'c4')">
+          <input type="text" class="code-input" id="c6" maxlength="1" oninput="codeNext(this,null)" onkeydown="codePrev(event,this,'c5')">
+        </div>
+        <span class="field-error" id="err-verifyCode" style="display:block;margin-bottom:1rem"></span>
+        <button class="btn-primary large" style="width:100%" onclick="verifyCode()">Bevestigen</button>
+        <p style="margin-top:1rem;font-size:.85rem;color:#64748b">
+          Geen code ontvangen? <a href="#" style="color:#2563EB" onclick="resendCode()">Opnieuw versturen</a>
+        </p>
+        <p style="margin-top:.25rem;font-size:.82rem;color:#94a3b8" id="codeHint"></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ====== WACHTWOORD VERGETEN ====== -->
+<main id="page-wachtwoord-vergeten" class="page">
+  <div class="auth-container">
+    <div class="auth-card">
+      <a href="#" class="logo" onclick="showPage('home')" style="display:block;margin-bottom:1.5rem">Wheel<span>Deal</span>.nl</a>
+      <h2>Wachtwoord vergeten</h2>
+      <p style="color:#64748b;font-size:.9rem;margin-top:.25rem">Vul je e-mailadres in. We sturen je een link om je wachtwoord te resetten.</p>
+      <div id="forgotSuccess" style="display:none;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:1rem;margin-top:1.25rem;color:#166534;font-size:.9rem">
+        ✓ Als dit e-mailadres bij ons bekend is, ontvang je een reset-link.
+      </div>
+      <form onsubmit="doForgotPw(event)" style="display:flex;flex-direction:column;gap:1rem;margin-top:1.25rem" novalidate>
+        <label class="field">E-mailadres *
+          <input type="email" id="forgotEmail" placeholder="jan@voorbeeld.nl" required autocomplete="email">
+          <span class="field-error" id="err-forgotEmail"></span>
+        </label>
+        <button type="submit" class="btn-primary large">Reset-link versturen</button>
+      </form>
+      <p style="text-align:center;margin-top:1.5rem;font-size:.9rem;color:#64748b">
+        <a href="#" style="color:#2563EB" onclick="showPage('inloggen')">← Terug naar inloggen</a>
+      </p>
+    </div>
+  </div>
+</main>
+
+<!-- ====== MIJN ACCOUNT ====== -->
+<main id="page-account" class="page">
+
+  <!-- Account header -->
+  <div class="acc-hero">
+    <div class="container">
+      <div class="acc-hero-inner">
+        <div class="acc-avatar-wrap">
+          <div class="acc-avatar-lg" id="accountAvatar">JV</div>
+          <span class="acc-verified-dot" title="ID geverifieerd">
+            <svg width="10" height="10" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/></svg>
+          </span>
+        </div>
+        <div class="acc-hero-info">
+          <h1 class="acc-hero-name" id="accountName">Jan de Vries</h1>
+          <p class="acc-hero-sub" id="accountType">Particulier · Lid sinds april 2026</p>
+          <div class="acc-hero-badges">
+            <span class="acc-badge"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/></svg> ID geverifieerd</span>
+            <span class="acc-badge"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Beveiligd account</span>
+          </div>
+        </div>
+        <button class="acc-logout-btn" onclick="doLogout()">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Uitloggen
+        </button>
+      </div>
+
+      <!-- Stats row -->
+      <div class="acc-stats-row">
+        <div class="acc-stat-pill" onclick="switchTab(document.querySelectorAll('.acc-tab')[1],'tab-veilingen')">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="1" y="10" width="22" height="8" rx="2"/><path d="M5 10V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/><circle cx="6.5" cy="18" r="1.5"/><circle cx="17.5" cy="18" r="1.5"/></svg>
+          <strong id="statVeilingen">0</strong>
+          <span>Mijn veilingen</span>
+        </div>
+        <div class="acc-stat-pill" onclick="switchTab(document.querySelectorAll('.acc-tab')[2],'tab-biedingen')">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+          <strong id="statBiedingen">0</strong>
+          <span>Mijn biedingen</span>
+        </div>
+        <div class="acc-stat-pill" onclick="switchTab(document.querySelectorAll('.acc-tab')[3],'tab-favorieten')">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <strong id="statFavorieten">0</strong>
+          <span>Favorieten</span>
+        </div>
+        <div class="acc-stat-pill acc-stat-won">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+          <strong id="statGewonnen">0</strong>
+          <span>Gewonnen</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="acc-tabs-bar">
+    <div class="container">
+      <div class="account-tabs">
+        <button class="acc-tab active" onclick="switchTab(this,'tab-overzicht')">Overzicht</button>
+        <button class="acc-tab" onclick="switchTab(this,'tab-veilingen')">Mijn veilingen</button>
+        <button class="acc-tab" onclick="switchTab(this,'tab-biedingen')">Mijn biedingen</button>
+        <button class="acc-tab" onclick="switchTab(this,'tab-favorieten')">Favorieten</button>
+        <button class="acc-tab" onclick="switchTab(this,'tab-profiel')">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Profiel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:2rem">
+    <div class="container" style="max-width:900px">
+
+      <!-- Tab: Overzicht -->
+      <div id="tab-overzicht" class="tab-panel">
+        <div class="acc-quick-actions">
+          <button class="acc-action-card acc-action-primary" onclick="showPage('plaatsen')">
+            <div class="acc-action-icon">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </div>
+            <div>
+              <strong>Auto veilen</strong>
+              <span>Gratis plaatsen in 5 minuten</span>
+            </div>
+          </button>
+          <button class="acc-action-card" onclick="showPage('aanbod')">
+            <div class="acc-action-icon acc-action-icon-blue">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            </div>
+            <div>
+              <strong>Aanbod bekijken</strong>
+              <span>Alle actieve veilingen</span>
+            </div>
+          </button>
+          <button class="acc-action-card" onclick="showPage('kenteken-check')">
+            <div class="acc-action-icon acc-action-icon-green">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
+            </div>
+            <div>
+              <strong>Kenteken check</strong>
+              <span>Schade & APK opzoeken</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="acc-recent-section" id="accRecentSection" style="display:none">
+          <h3 style="margin-bottom:1rem;font-size:1rem">Recent bekeken</h3>
+          <div class="listings-grid" id="accRecentGrid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))"></div>
+        </div>
+      </div>
+
+      <!-- Tab: Veilingen -->
+      <div id="tab-veilingen" class="tab-panel" style="display:none">
+        <div id="mijnVeilingenList"></div>
+      </div>
+
+      <!-- Tab: Biedingen -->
+      <div id="tab-biedingen" class="tab-panel" style="display:none">
+        <div id="mijnBiedingenList"></div>
+      </div>
+
+      <!-- Tab: Favorieten -->
+      <div id="tab-favorieten" class="tab-panel" style="display:none">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:1rem">
+          <button class="btn-outline" onclick="showPage('fav-vergelijk')" style="font-size:.82rem">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align:middle;margin-right:.3rem"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+            Vergelijk favorieten
+          </button>
+        </div>
+        <div id="mijnFavorietenList"></div>
+      </div>
+
+      <!-- Tab: Profiel -->
+      <div id="tab-profiel" class="tab-panel" style="display:none">
+        <div class="form-section">
+          <h3>Persoonlijke gegevens</h3>
+          <form onsubmit="saveProfile(event)" novalidate>
+            <div class="form-row">
+              <label class="field">Voornaam
+                <input type="text" id="profVoornaam" autocomplete="given-name">
+              </label>
+              <label class="field">Achternaam
+                <input type="text" id="profAchternaam" autocomplete="family-name">
+              </label>
+            </div>
+            <label class="field">E-mailadres
+              <input type="email" id="profEmail" autocomplete="email">
+            </label>
+            <label class="field">Telefoonnummer
+              <input type="tel" id="profTel" autocomplete="tel">
+            </label>
+            <label class="field">Straat & huisnummer
+              <input type="text" id="profStraat" autocomplete="street-address">
+            </label>
+            <div class="form-row">
+              <label class="field">Postcode
+                <input type="text" id="profPostcode" autocomplete="postal-code">
+              </label>
+              <label class="field">Woonplaats
+                <input type="text" id="profPlaats" autocomplete="address-level2">
+              </label>
+            </div>
+            <div style="display:flex;gap:1rem;align-items:center;margin-top:.5rem;flex-wrap:wrap">
+              <button type="submit" class="btn-primary">Wijzigingen opslaan</button>
+              <button type="button" class="btn-outline" style="color:#dc2626;border-color:#dc2626" onclick="doLogout()">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="margin-right:.3rem"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                Uitloggen
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Dealer interesses (alleen voor zakelijk) -->
+        <div class="form-section" id="dealerInteresseSection" style="display:none">
+          <h3>Dealer voorkeuren — E-mail matching</h3>
+          <p style="color:#64748b;font-size:.88rem;margin-bottom:1.25rem">Selecteer de merken en types waar je interesse in hebt. Bij een nieuwe veiling die past bij je voorkeuren ontvang je automatisch een e-mail.</p>
+          <label class="field">Geïnteresseerde merken
+            <select id="dealerMerken" multiple style="min-height:120px">
+            </select>
+            <span class="helper">Houd Ctrl/Cmd ingedrukt om meerdere merken te selecteren</span>
+          </label>
+          <label class="field" style="margin-top:.75rem">Geïnteresseerde types
+            <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.35rem">
+              <label style="font-size:.85rem;font-weight:400;display:flex;align-items:center;gap:.3rem"><input type="checkbox" class="dealerTypeCheck" value="Sedan"> Sedan</label>
+              <label style="font-size:.85rem;font-weight:400;display:flex;align-items:center;gap:.3rem"><input type="checkbox" class="dealerTypeCheck" value="SUV"> SUV</label>
+              <label style="font-size:.85rem;font-weight:400;display:flex;align-items:center;gap:.3rem"><input type="checkbox" class="dealerTypeCheck" value="Cabrio"> Cabrio</label>
+              <label style="font-size:.85rem;font-weight:400;display:flex;align-items:center;gap:.3rem"><input type="checkbox" class="dealerTypeCheck" value="Elektrisch"> Elektrisch</label>
+              <label style="font-size:.85rem;font-weight:400;display:flex;align-items:center;gap:.3rem"><input type="checkbox" class="dealerTypeCheck" value="Stationwagon"> Stationwagon</label>
+              <label style="font-size:.85rem;font-weight:400;display:flex;align-items:center;gap:.3rem"><input type="checkbox" class="dealerTypeCheck" value="Klassiek"> Klassiek</label>
+            </div>
+          </label>
+          <button type="button" class="btn-primary" style="margin-top:1rem" onclick="saveDealerInteresses()">Voorkeuren opslaan</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ====== ALGEMENE VOORWAARDEN ====== -->
+<main id="page-voorwaarden" class="page">
+  <section class="page-header">
+    <div class="container">
+      <h1>Algemene Voorwaarden</h1>
+      <p>WheelDeal.nl — versie 1.0 | geldig vanaf 1 januari 2025</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container" style="max-width:820px">
+      <div class="av-toc">
+        <strong>Inhoudsopgave</strong>
+        <a href="#art1">Artikel 1 — Definities</a>
+        <a href="#art2">Artikel 2 — Toepasselijkheid</a>
+        <a href="#art3">Artikel 3 — Registratie & account</a>
+        <a href="#art4">Artikel 4 — Het veilingproces</a>
+        <a href="#art5">Artikel 5 — Bieden</a>
+        <a href="#art6">Artikel 6 — Verplichtingen verkoper</a>
+        <a href="#art7">Artikel 7 — Verplichtingen koper</a>
+        <a href="#art8">Artikel 8 — Commissie & kosten</a>
+        <a href="#art9">Artikel 9 — Betaling & overdracht</a>
+        <a href="#art10">Artikel 10 — Aansprakelijkheid</a>
+        <a href="#art11">Artikel 11 — Privacy & gegevens</a>
+        <a href="#art12">Artikel 12 — Verboden gebruik</a>
+        <a href="#art13">Artikel 13 — Wijzigingen</a>
+        <a href="#art14">Artikel 14 — Toepasselijk recht</a>
+      </div>
+
+      <div class="av-body">
+
+        <div class="av-article" id="art1">
+          <h2>Artikel 1 — Definities</h2>
+          <p>In deze algemene voorwaarden wordt verstaan onder:</p>
+          <ul>
+            <li><strong>WheelDeal.nl:</strong> de besloten vennootschap WheelDeal.nl B.V., gevestigd te Amsterdam, KvK-nummer 87654321, hierna: "het Platform".</li>
+            <li><strong>Gebruiker:</strong> iedere natuurlijke of rechtspersoon die een account aanmaakt op het Platform.</li>
+            <li><strong>Verkoper:</strong> de gebruiker die een voertuig ter veiling aanbiedt.</li>
+            <li><strong>Koper/Bieder:</strong> de gebruiker die een bod uitbrengt op een geveild voertuig.</li>
+            <li><strong>Voertuig:</strong> een motorvoertuig dat via het Platform ter veiling wordt aangeboden.</li>
+            <li><strong>Veiling:</strong> het openbare biedproces waarbij gebruikers gedurende een bepaalde periode biedingen kunnen uitbrengen op een voertuig.</li>
+            <li><strong>Startbod:</strong> het minimale bedrag waarmee een veiling wordt geopend.</li>
+            <li><strong>Reserveprijs:</strong> de door de verkoper bepaalde minimale verkoopprijs, die niet zichtbaar is voor bieders.</li>
+            <li><strong>Hoogste bieder:</strong> de gebruiker die op het moment van aflopen van de veiling het hoogste geldige bod heeft uitgebracht.</li>
+            <li><strong>Derdenrekening:</strong> een gecertificeerde bankrekening beheerd door Stichting Derdengelden WheelDeal.nl waarop koopbedragen worden gestald.</li>
+          </ul>
+        </div>
+
+        <div class="av-article" id="art2">
+          <h2>Artikel 2 — Toepasselijkheid</h2>
+          <p>2.1 Deze algemene voorwaarden zijn van toepassing op alle gebruik van het Platform, inclusief het plaatsen van veilingen, het uitbrengen van biedingen en alle overige interacties via WheelDeal.nl.</p>
+          <p>2.2 Door een account aan te maken en/of gebruik te maken van het Platform, aanvaardt de gebruiker uitdrukkelijk deze algemene voorwaarden.</p>
+          <p>2.3 WheelDeal.nl behoudt zich het recht voor deze voorwaarden te wijzigen. Gewijzigde voorwaarden treden in werking 14 dagen na bekendmaking via het Platform.</p>
+          <p>2.4 Het Platform fungeert uitsluitend als intermediair en is geen partij bij de koopovereenkomst tussen verkoper en koper.</p>
+        </div>
+
+        <div class="av-article" id="art3">
+          <h2>Artikel 3 — Registratie & account</h2>
+          <p>3.1 Om gebruik te maken van de volledige functionaliteit van het Platform dient de gebruiker een account aan te maken. Registratie is kosteloos.</p>
+          <p>3.2 De gebruiker dient bij registratie correcte en volledige persoonsgegevens te verstrekken. Het is verboden een account aan te maken onder een valse identiteit.</p>
+          <p>3.3 De gebruiker dient minimaal 18 jaar oud te zijn om een account aan te maken en/of biedingen uit te brengen.</p>
+          <p>3.4 Zakelijke accounts (dealers en bedrijven) dienen een geldig KvK-nummer op te geven. WheelDeal.nl behoudt zich het recht voor zakelijke accounts te verifiëren via de KvK-database.</p>
+          <p>3.5 De gebruiker is zelf verantwoordelijk voor de geheimhouding van zijn inloggegevens. Bij vermoeden van misbruik dient de gebruiker onmiddellijk contact op te nemen met WheelDeal.nl.</p>
+          <p>3.6 WheelDeal.nl behoudt zich het recht voor accounts te blokkeren of verwijderen bij overtreding van deze voorwaarden, zonder opgave van redenen.</p>
+          <p>3.7 Per persoon of bedrijf mag slechts één account worden aangemaakt. Het aanmaken van meerdere accounts is verboden.</p>
+        </div>
+
+        <div class="av-article" id="art4">
+          <h2>Artikel 4 — Het veilingproces</h2>
+          <p>4.1 Verkopers kunnen een voertuig ter veiling aanbieden door het aanmeldformulier volledig en naar waarheid in te vullen, inclusief een minimum van drie duidelijke foto's.</p>
+          <p>4.2 De looptijd van een veiling bedraagt naar keuze van de verkoper 3, 5, 7 of 14 dagen, ingaande op het moment van publicatie.</p>
+          <p>4.3 De verkoper kan een geheime reserveprijs instellen. Indien het hoogste bod bij afloop van de veiling lager is dan de reserveprijs, is de verkoper niet verplicht het voertuig te verkopen.</p>
+          <p>4.4 Zodra een veiling actief is, kunnen de voertuiggegevens niet meer worden gewijzigd. De verkoper kan een veiling vroegtijdig intrekken tot het moment dat het eerste bod is uitgebracht. Na het eerste bod is intrekking slechts mogelijk met toestemming van WheelDeal.nl en tegen betaling van een administratievergoeding van € 25,00.</p>
+          <p>4.5 Het Platform behoudt zich het recht voor veilingen te weigeren of te verwijderen die niet voldoen aan de richtlijnen, met name voertuigen met een belaste titel (gestolen, total loss, niet-geregistreerd).</p>
+          <p>4.6 Alle gepubliceerde voertuiginformatie wordt automatisch gecontroleerd via de RDW-database. Onjuiste kentekengegevens leiden tot directe verwijdering van de veiling.</p>
+        </div>
+
+        <div class="av-article" id="art5">
+          <h2>Artikel 5 — Bieden</h2>
+          <p>5.1 Elk uitgebracht bod is bindend. Door een bod uit te brengen, gaat de bieder een onherroepelijke verplichting aan tot aankoop van het voertuig indien hij/zij de hoogste bieder is bij afloop van de veiling én de eventuele reserveprijs bereikt is.</p>
+          <p>5.2 Een bod kan niet worden ingetrokken na het uitbrengen ervan.</p>
+          <p>5.3 Elk nieuw bod dient minimaal de vastgestelde biedstap (standaard € 100,00) hoger te zijn dan het voorgaande hoogste bod.</p>
+          <p>5.4 Indien een bod wordt uitgebracht in de laatste 5 minuten van de veiling, wordt de looptijd automatisch verlengd met 5 minuten (automatische verlenging) om snipen te voorkomen.</p>
+          <p>5.5 Bij gelijke biedingen geldt het eerst uitgebrachte bod als hoogste.</p>
+          <p>5.6 Het Platform behoudt zich het recht voor biedingen te annuleren die zijn uitgebracht in strijd met deze voorwaarden of bij technische storingen.</p>
+          <p>5.7 Schijnbiedingen (biedingen uitgebracht door of namens de verkoper) zijn strikt verboden en kunnen leiden tot directe blokkering van het account en juridische stappen.</p>
+        </div>
+
+        <div class="av-article" id="art6">
+          <h2>Artikel 6 — Verplichtingen verkoper</h2>
+          <p>6.1 De verkoper garandeert de rechtmatige eigendom van het aangeboden voertuig en is bevoegd tot verkoop.</p>
+          <p>6.2 De verkoper is verplicht alle bekende gebreken, schades en bijzonderheden eerlijk en volledig te vermelden in de advertentie.</p>
+          <p>6.3 De verkoper garandeert dat het voertuig vrij is van pandrechten, leaseverplichtingen of andere zakelijke rechten van derden, tenzij uitdrukkelijk vermeld.</p>
+          <p>6.4 De verkoper dient het voertuig beschikbaar te houden totdat de veiling is afgerond en eventuele overdracht heeft plaatsgevonden.</p>
+          <p>6.5 Bij een succesvolle veiling (bod ≥ reserveprijs) is de verkoper verplicht het voertuig te leveren aan de hoogste bieder.</p>
+          <p>6.6 De verkoper is aansprakelijk voor alle schade die voortkomt uit onjuiste of onvolledige advertentie-informatie.</p>
+        </div>
+
+        <div class="av-article" id="art7">
+          <h2>Artikel 7 — Verplichtingen koper</h2>
+          <p>7.1 De koper (hoogste bieder) is verplicht het geboden bedrag te voldoen binnen 5 werkdagen na afloop van de veiling, via de derdenrekening van het Platform.</p>
+          <p>7.2 De koper dient het voertuig op te halen of te laten ophalen binnen 10 werkdagen na betaling, tenzij schriftelijk anders overeengekomen met de verkoper.</p>
+          <p>7.3 Indien de koper niet tijdig betaalt of het voertuig niet ophaalt, is WheelDeal.nl gerechtigd het voertuig opnieuw te veilen en eventuele schade te verhalen op de nalatige koper.</p>
+          <p>7.4 De koper dient voor overdracht een geldig identiteitsbewijs te tonen.</p>
+          <p>7.5 De koper koopt het voertuig "zoals gezien" (as-is), tenzij schriftelijk garanties zijn overeengekomen met de verkoper. WheelDeal.nl geeft geen garanties op de staat van aangeboden voertuigen.</p>
+        </div>
+
+        <div class="av-article" id="art8">
+          <h2>Artikel 8 — Commissie & kosten</h2>
+          <p>8.1 Het plaatsen van een veiling is volledig gratis.</p>
+          <p>8.2 Bij een succesvolle verkoop rekent WheelDeal.nl een commissie van <strong>1,5% van de eindverkoopprijs</strong> aan de verkoper, met een minimum van € 50,00 en een maximum van € 2.500,00.</p>
+          <p>8.3 De commissie wordt apart gefactureerd aan de verkoper. De koopsom gaat rechtstreeks van koper naar verkoper.</p>
+          <p>8.4 Zakelijke verkopers (dealers) ontvangen een factuur voor de commissie inclusief btw.</p>
+          <p>8.5 Bijkomende optionele diensten (Premium plaatsing, uitgelicht op homepage) zijn beschikbaar tegen de op het Platform vermelde tarieven.</p>
+          <p>8.6 Administratievergoedingen bij voortijdige intrekking na eerste bod: € 25,00 (zie artikel 4.4).</p>
+        </div>
+
+        <div class="av-article" id="art9">
+          <h2>Artikel 9 — Betaling & overdracht</h2>
+          <p>9.1 De koopsom wordt <strong>rechtstreeks door de koper aan de verkoper</strong> overgemaakt binnen 5 werkdagen na afloop van de veiling. Alleen de commissie van WheelDeal.nl wordt apart gefactureerd.</p>
+          <p>9.2 Wanneer de reserveprijs (minimale bod) is bereikt, is de verkoop bindend. Bij annulering door koper of verkoper worden <strong>annuleringskosten van 10% van het eindbod</strong> in rekening gebracht (min. €250, max. €2.500).</p>
+          <p>9.3 Na bevestiging van de overdracht door beide partijen en kentekenbewijsoverdracht is de transactie definitief afgerond.</p>
+          <p>9.4 De koopovereenkomst wordt automatisch gegenereerd door het Platform na afloop van de veiling en dient door beide partijen digitaal te worden ondertekend.</p>
+          <p>9.5 Het kenteken dient te worden omgeschreven op naam van de koper via RDW. WheelDeal.nl biedt hiervoor een optionele bemiddelingsdienst aan.</p>
+        </div>
+
+        <div class="av-article" id="art10">
+          <h2>Artikel 10 — Aansprakelijkheid</h2>
+          <p>10.1 WheelDeal.nl is slechts een technisch platform en is geen partij bij de tussen verkoper en koper gesloten koopovereenkomst.</p>
+          <p>10.2 WheelDeal.nl is niet aansprakelijk voor schade voortvloeiend uit onjuiste voertuiginformatie verstrekt door de verkoper, gebreken aan het voertuig, of geschillen tussen koper en verkoper.</p>
+          <p>10.3 WheelDeal.nl is niet aansprakelijk voor technische storingen, tijdelijke onbeschikbaarheid van het Platform of verlies van data.</p>
+          <p>10.4 Indien WheelDeal.nl toch aansprakelijk is, is de aansprakelijkheid beperkt tot het bedrag van de in rekening gebrachte commissie op de betreffende transactie.</p>
+          <p>10.5 WheelDeal.nl is nooit aansprakelijk voor indirecte schade, gevolgschade of gederfde winst.</p>
+        </div>
+
+        <div class="av-article" id="art11">
+          <h2>Artikel 11 — Privacy & gegevens</h2>
+          <p>11.1 WheelDeal.nl verwerkt persoonsgegevens conform de Algemene Verordening Gegevensbescherming (AVG). Voor meer informatie zie ons Privacybeleid.</p>
+          <p>11.2 Persoonsgegevens worden uitsluitend gebruikt voor het faciliteren van veilingen, klantcommunicatie en wettelijke verplichtingen.</p>
+          <p>11.3 Contactgegevens van verkoper en koper worden pas uitgewisseld na totstandkoming van de koopovereenkomst.</p>
+          <p>11.4 WheelDeal.nl deelt geen persoonsgegevens met derden voor commerciële doeleinden.</p>
+          <p>11.5 De gebruiker heeft te allen tijde het recht op inzage, correctie en verwijdering van zijn persoonsgegevens via privacy@wheeldeal.nl.</p>
+        </div>
+
+        <div class="av-article" id="art12">
+          <h2>Artikel 12 — Verboden gebruik</h2>
+          <p>Het is gebruikers verboden om:</p>
+          <ul>
+            <li>Voertuigen aan te bieden waarvan men niet de rechtmatige eigenaar is;</li>
+            <li>Gestolen, total-loss of geïmporteerde voertuigen met verborgen schade aan te bieden;</li>
+            <li>Schijnbiedingen uit te brengen (shill bidding);</li>
+            <li>De kilometerteller te hebben gemanipuleerd;</li>
+            <li>Valse of misleidende informatie te verstrekken in advertenties;</li>
+            <li>Meerdere accounts aan te maken;</li>
+            <li>Het Platform te gebruiken voor witwassen of andere criminele activiteiten;</li>
+            <li>Geautomatiseerde systemen (bots) in te zetten voor het uitbrengen van biedingen;</li>
+            <li>Andere gebruikers te benaderen buiten het Platform om voor commerciële doeleinden.</li>
+          </ul>
+          <p>Overtreding kan leiden tot onmiddellijke accountblokkering, verwijdering van veilingen en aangifte bij de bevoegde autoriteiten.</p>
+        </div>
+
+        <div class="av-article" id="art13">
+          <h2>Artikel 13 — Wijzigingen</h2>
+          <p>13.1 WheelDeal.nl behoudt zich het recht voor deze voorwaarden, tarieven en platformfunctionaliteiten te wijzigen.</p>
+          <p>13.2 Wijzigingen worden minimaal 14 dagen van tevoren bekendgemaakt via e-mail en het Platform.</p>
+          <p>13.3 Voortgezet gebruik van het Platform na inwerkingtreding van gewijzigde voorwaarden geldt als aanvaarding daarvan.</p>
+          <p>13.4 Indien een gebruiker het niet eens is met gewijzigde voorwaarden, kan hij/zij zijn account kosteloos beëindigen.</p>
+        </div>
+
+        <div class="av-article" id="art14">
+          <h2>Artikel 14 — Toepasselijk recht & geschillen</h2>
+          <p>14.1 Op deze voorwaarden en alle overeenkomsten die via het Platform tot stand komen, is uitsluitend Nederlands recht van toepassing.</p>
+          <p>14.2 Geschillen tussen WheelDeal.nl en gebruikers worden bij voorkeur opgelost via bemiddeling. Indien bemiddeling niet slaagt, is de Rechtbank Amsterdam bij uitsluiting bevoegd.</p>
+          <p>14.3 Geschillen tussen koper en verkoper dienen onderling te worden opgelost. WheelDeal.nl biedt een vrijwillige bemiddelingsdienst aan voor € 95,00.</p>
+          <p>14.4 De gebruiker kan tevens een klacht indienen via het ODR-platform van de Europese Commissie: <strong>ec.europa.eu/consumers/odr</strong></p>
+          <p style="margin-top:2rem;color:#94a3b8;font-size:.85rem">WheelDeal.nl B.V. · KvK 87654321 · BTW NL123456789B01 · Herengracht 1, 1017 BN Amsterdam · info@wheeldeal.nl</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- BID MODAL -->
+<div class="modal-overlay" id="bidModal" onclick="if(event.target===this)closeBidModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeBidModal()" aria-label="Sluiten">✕</button>
+    <h3 id="modalTitle">Bod uitbrengen</h3>
+    <p id="modalSubtitle" style="color:#64748b;margin-bottom:1.5rem"></p>
+    <label class="field">Jouw bod (€)
+      <input type="number" id="bidAmount" min="0" step="100">
+      <span class="helper" id="bidHelper"></span>
+      <span class="field-error" id="bidError"></span>
+    </label>
+    <label class="field" style="margin-top:1rem">E-mailadres
+      <input type="email" id="bidEmail" placeholder="voor bevestiging" required>
+    </label>
+    <button class="btn-primary" style="width:100%;margin-top:1.5rem" onclick="submitBid()">Bod bevestigen</button>
+    <p style="font-size:.8rem;color:#94a3b8;margin-top:.75rem;text-align:center">Bieden is bindend. Je gaat akkoord met de veilingvoorwaarden.</p>
+  </div>
+</div>
+
+<!-- INFO MODAL -->
+<div class="modal-overlay" id="infoModal">
+  <div class="modal" style="max-width:520px">
+    <button class="modal-close" onclick="document.getElementById('infoModal').classList.remove('open')">✕</button>
+    <div id="infoModalContent"></div>
+  </div>
+</div>
+
+<!-- VERGELIJK MODAL -->
+<div class="modal-overlay" id="compareModal">
+  <div class="modal" style="max-width:860px;width:95vw;overflow:auto;max-height:90vh">
+    <button class="modal-close" onclick="document.getElementById('compareModal').classList.remove('open')">✕</button>
+    <div id="compareContent"></div>
+  </div>
+</div>
+
+<!-- VERGELIJK BAR (floating bottom) -->
+<div id="compareBar" class="compare-bar">
+  <div class="compare-bar-inner container">
+    <div style="display:flex;align-items:center;gap:1rem;flex:1;flex-wrap:wrap">
+      <span class="compare-bar-count" id="compareBarCount">0 auto's geselecteerd</span>
+      <div id="compareCarsList" class="compare-cars-list"></div>
+    </div>
+    <div class="compare-bar-actions">
+      <button id="compareBtn" class="btn-orange" onclick="openCompareModal()" disabled>Vergelijk nu</button>
+      <button class="btn-outline" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="clearCompare()">Wis selectie</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== MERKEN OVERZICHT (mobile.de stijl) ====== -->
+<main id="page-merken" class="page">
+  <section class="page-header">
+    <div class="container">
+      <h1>Zoek op merk & model</h1>
+      <p>Selecteer een merk om alle beschikbare modellen te zien</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="merken-search-wrap">
+        <input type="text" id="merkenZoek" class="merken-search" placeholder="Zoek een merk..." oninput="filterMerken(this.value)">
+      </div>
+      <div class="merken-grid" id="merkenGrid"></div>
+      <div id="modelOverview" style="display:none">
+        <button class="btn-back" onclick="document.getElementById('modelOverview').style.display='none';document.getElementById('merkenGrid').style.display='grid'">← Alle merken</button>
+        <h2 id="modelOverviewTitle" style="margin-bottom:1.5rem"></h2>
+        <div class="modellen-grid" id="modellenGrid"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ====== ESCROW UITLEG ====== -->
+<main id="page-escrow" class="page">
+  <section class="page-header" style="background:linear-gradient(135deg,#0f172a,#1e3a8a)">
+    <div class="container" style="text-align:center">
+      <h1>Veilig betalen op WheelDeal.nl</h1>
+      <p>Hoe werkt de betaling? Betaling gaat rechtstreeks — wij beschermen koper én verkoper.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container" style="max-width:780px">
+      <div class="escrow-steps">
+        <div class="escrow-step">
+          <div class="escrow-num">1</div>
+          <div class="escrow-content">
+            <h3>Veiling gewonnen</h3>
+            <p>De hoogste bieder ontvangt een bevestiging en koopovereenkomst per e-mail. Beide partijen ondertekenen digitaal. De koper ontvangt de betaalgegevens van de verkoper.</p>
+          </div>
+        </div>
+        <div class="escrow-line"></div>
+        <div class="escrow-step">
+          <div class="escrow-num">2</div>
+          <div class="escrow-content">
+            <h3>Koper betaalt rechtstreeks aan verkoper</h3>
+            <p>Het aankoopbedrag wordt <strong>rechtstreeks overgemaakt naar de verkoper</strong>. WheelDeal.nl brengt alleen de commissie (1,5%) in rekening bij de verkoper — die wordt apart gefactureerd.</p>
+          </div>
+        </div>
+        <div class="escrow-line"></div>
+        <div class="escrow-step">
+          <div class="escrow-num">3</div>
+          <div class="escrow-content">
+            <h3>Auto overdracht & bevestiging</h3>
+            <p>Koper en verkoper maken een afspraak voor bezichtiging en overdracht. Het kenteken wordt overgeschreven bij de RDW. Beide partijen bevestigen de overdracht in het platform.</p>
+          </div>
+        </div>
+        <div class="escrow-line"></div>
+        <div class="escrow-step">
+          <div class="escrow-num">4</div>
+          <div class="escrow-content">
+            <h3>Review achterlaten</h3>
+            <p>Na bevestiging ontvangen zowel koper als verkoper een e-mail om een review achter te laten. Zo bouwen we aan een betrouwbaar platform.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANNULERINGSKOSTEN -->
+      <div style="background:#fef2f2;border:2px solid #fca5a5;border-radius:var(--radius);padding:1.25rem 1.5rem;margin-bottom:2rem;margin-top:2rem">
+        <div style="display:flex;align-items:flex-start;gap:.75rem">
+          <svg width="24" height="24" fill="none" stroke="#dc2626" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <div>
+            <strong style="color:#dc2626;display:block;margin-bottom:.3rem">Annuleringskosten</strong>
+            <p style="font-size:.88rem;color:#7f1d1d;line-height:1.6;margin:0">Wanneer de reserveprijs (minimaal bod) is bereikt, is de verkoop <strong>bindend</strong>. Bij annulering door de koper of verkoper worden annuleringskosten van <strong>10% van het eindbod</strong> (min. €250, max. €2.500) in rekening gebracht.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="escrow-trust-grid">
+        <div class="escrow-trust-item">
+          <svg width="32" height="32" fill="none" stroke="#2563EB" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <strong>Kopersbescherming</strong>
+          <p>Betaling rechtstreeks — maar WheelDeal.nl bemiddelt bij geschillen.</p>
+        </div>
+        <div class="escrow-trust-item">
+          <svg width="32" height="32" fill="none" stroke="#2563EB" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <strong>Verkopersbescherming</strong>
+          <p>Annuleringskosten beschermen je tegen niet-serieuze bieders.</p>
+        </div>
+        <div class="escrow-trust-item">
+          <svg width="32" height="32" fill="none" stroke="#2563EB" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <strong>Alleen fee naar WheelDeal</strong>
+          <p>Wij factureren alleen 1,5% commissie aan de verkoper. De koopsom gaat 100% rechtstreeks.</p>
+        </div>
+      </div>
+
+      <div class="center" style="margin-top:2.5rem">
+        <button class="btn-primary large" onclick="showPage('aanbod')">Bekijk het aanbod</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ====== FAVORIETEN VERGELIJKEN ====== -->
+<main id="page-fav-vergelijk" class="page">
+  <section class="page-header">
+    <div class="container">
+      <h1>Favorieten vergelijken</h1>
+      <p>Vergelijk jouw opgeslagen auto's zij-aan-zij</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div id="favCompareContent"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ====== ADMIN DASHBOARD ====== -->
+<main id="page-admin" class="page">
+  <section class="page-header" style="background:linear-gradient(135deg,#0f172a,#1e293b)">
+    <div class="container">
+      <h1>Admin Dashboard</h1>
+      <p>Beheer veilingen, gebruikers en het platform</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <!-- Admin stats -->
+      <div class="admin-stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:2rem">
+        <div class="acc-stat"><strong id="adminTotalUsers">0</strong><span>Gebruikers</span></div>
+        <div class="acc-stat"><strong id="adminTotalCars">0</strong><span>Actieve veilingen</span></div>
+        <div class="acc-stat"><strong id="adminTotalBids">0</strong><span>Biedingen</span></div>
+        <div class="acc-stat"><strong id="adminRevenue">€ 0</strong><span>Omzet (commissie)</span></div>
+      </div>
+
+      <!-- Admin tabs -->
+      <div style="display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:1.5rem;overflow-x:auto">
+        <button class="acc-tab active" onclick="switchAdminTab(this,'admin-veilingen')">Veilingen</button>
+        <button class="acc-tab" onclick="switchAdminTab(this,'admin-gebruikers')">Gebruikers</button>
+        <button class="acc-tab" onclick="switchAdminTab(this,'admin-verificaties')">Verificaties</button>
+        <button class="acc-tab" onclick="switchAdminTab(this,'admin-meldingen')">Meldingen</button>
+      </div>
+
+      <!-- Tab: Veilingen -->
+      <div id="admin-veilingen" class="tab-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.75rem">
+          <h3 style="font-size:1.1rem">Alle veilingen</h3>
+          <div style="display:flex;gap:.5rem">
+            <select id="adminVeilingFilter" style="padding:.4rem .75rem;border:1.5px solid var(--border);border-radius:8px;font-family:'Josefin Sans',sans-serif;font-size:.85rem" onchange="renderAdminVeilingen()">
+              <option value="">Alle</option>
+              <option value="actief">Actief</option>
+              <option value="afgelopen">Afgelopen</option>
+              <option value="geannuleerd">Geannuleerd</option>
+            </select>
+          </div>
+        </div>
+        <div id="adminVeilingenList"></div>
+      </div>
+
+      <!-- Tab: Gebruikers -->
+      <div id="admin-gebruikers" class="tab-panel" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.75rem">
+          <h3 style="font-size:1.1rem">Geregistreerde gebruikers</h3>
+          <input type="text" id="adminUserSearch" placeholder="Zoek gebruiker..." oninput="renderAdminUsers()" style="padding:.5rem .85rem;border:1.5px solid var(--border);border-radius:8px;font-family:'Josefin Sans',sans-serif;font-size:.85rem;width:220px">
+        </div>
+        <div id="adminUsersList"></div>
+      </div>
+
+      <!-- Tab: Verificaties -->
+      <div id="admin-verificaties" class="tab-panel" style="display:none">
+        <h3 style="font-size:1.1rem;margin-bottom:1rem">Openstaande verificaties</h3>
+        <div id="adminVerificatieList">
+          <div class="empty-state"><p>Geen openstaande verificaties op dit moment.</p></div>
+        </div>
+      </div>
+
+      <!-- Tab: Meldingen -->
+      <div id="admin-meldingen" class="tab-panel" style="display:none">
+        <h3 style="font-size:1.1rem;margin-bottom:1rem">Gemelde advertenties</h3>
+        <div id="adminMeldingenList">
+          <div class="empty-state"><p>Geen openstaande meldingen.</p></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<!-- COOKIE BANNER -->
+<div id="cookieBanner" class="cookie-banner" style="display:none">
+  <div class="cookie-inner">
+    <div class="cookie-text">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      <div>
+        <strong>Cookies</strong>
+        <p>WheelDeal.nl gebruikt alleen functionele cookies voor een optimale ervaring. Geen tracking of advertentiecookies.</p>
+      </div>
+    </div>
+    <div class="cookie-actions">
+      <button class="btn-primary" onclick="acceptCookies()">Akkoord</button>
+      <button class="btn-outline" style="font-size:.82rem" onclick="showInfoModal('cookies');acceptCookies()">Meer info</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js?v=10"></script>
+</body>
+</html>
